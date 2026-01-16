@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NaijaTax - Nigeria Tax Calculator 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text: #1a1a1a;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 100px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* Main */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        /* Calculator */
+        .calculator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .calculator-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-with-prefix {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .input-with-prefix .form-input {
+            padding-left: 40px;
+        }
+
+        .toggle-group {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: var(--bg);
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .toggle-btn:not(.active):hover {
+            background: var(--bg-secondary);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+        }
+
+        /* Results */
+        .results {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .result-main {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .result-item {
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .result-item-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .result-item-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .result-item-value.negative {
+            color: var(--red);
+        }
+
+        .effective-rate {
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .effective-rate-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .effective-rate-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Tax Bands */
+        .tax-bands {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tax-bands h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tax-bands-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .bands-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .band-card {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: border-color 0.15s;
+        }
+
+        .band-card:hover {
+            border-color: var(--accent);
+        }
+
+        .band-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .band-number {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .band-rate {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .band-range {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .band-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu-close {
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .mobile-menu-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu-nav a {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .mobile-menu-nav a.active {
+            color: var(--accent);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+
+            .bands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 48px 24px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .bands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Hide number input arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="active">Calculator</a>
+                <a href="professional.html">Pro</a>
+                <a href="insights.html">Insights</a>
+                <a href="compare.html">Compare</a>
+            </nav>
+
+            <div class="badge">
+                <div class="badge-dot"></div>
+                <span>NTA 2025</span>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="active">Calculator</a>
+            <a href="professional.html">Pro</a>
+            <a href="insights.html">Insights</a>
+            <a href="compare.html">Compare</a>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge" style="margin-bottom: 24px;">
+                <span>Nigeria Tax Act 2025 • Effective Jan 2026</span>
+            </div>
+            <h1>Calculate Your PAYE Tax</h1>
+            <p>Simple, accurate tax calculations under the new Nigeria Tax Act 2025. See how much you'll pay and save.</p>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">₦800K</div>
+                <div class="hero-stat-label">Tax-Free Threshold</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">0-25%</div>
+                <div class="hero-stat-label">Progressive Rates</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">6</div>
+                <div class="hero-stat-label">Tax Bands</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="calculator">
+            <!-- Input Section -->
+            <div class="calculator-section">
+                <h2>Enter Your Income</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Income Period</label>
+                    <div class="toggle-group">
+                        <button type="button" class="toggle-btn active" id="monthlyBtn">Monthly</button>
+                        <button type="button" class="toggle-btn" id="annualBtn">Annual</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="grossIncome">Gross <span id="periodLabel">Monthly</span> Income</label>
+                    <div class="input-with-prefix">
+                        <span class="input-prefix">₦</span>
+                        <input type="number" id="grossIncome" class="form-input" placeholder="Enter amount" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Deductions</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includePension" checked />
+                            Pension (8% of gross)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeNHF" />
+                            NHF (2.5% of basic)
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="calculate()">
+                    Calculate Tax
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="calculator-section">
+                <h2>Tax Breakdown</h2>
+
+                <div class="results">
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <p>Enter your income to see your tax breakdown</p>
+                    </div>
+
+                    <div id="resultsDisplay" style="display: none;">
+                        <div class="result-main">
+                            <div class="result-label">Net <span id="resultPeriodLabel">Monthly</span> Income</div>
+                            <div class="result-value" id="netIncome">₦0</div>
+                        </div>
+
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-item-label">Gross Income</div>
+                                <div class="result-item-value" id="displayGross">₦0</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-item-label">Total Deductions</div>
+                                <div class="result-item-value negative" id="displayDeductions">₦0</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-item-label">Taxable Income</div>
+                                <div class="result-item-value" id="displayChargeable">₦0</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-item-label">PAYE Tax</div>
+                                <div class="result-item-value negative" id="displayTax">₦0</div>
+                            </div>
+                        </div>
+
+                        <div class="effective-rate">
+                            <span class="effective-rate-label">Effective Tax Rate</span>
+                            <span class="effective-rate-value" id="effectiveRate">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Bands -->
+        <section class="tax-bands">
+            <h2>NTA 2025 Tax Bands</h2>
+            <p class="tax-bands-subtitle">Progressive tax rates effective January 1, 2026</p>
+
+            <div class="bands-grid">
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 1</span>
+                        <span class="band-rate">0%</span>
+                    </div>
+                    <div class="band-range">First ₦800,000</div>
+                    <div class="band-desc">Tax-free threshold</div>
+                </div>
+
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 2</span>
+                        <span class="band-rate">15%</span>
+                    </div>
+                    <div class="band-range">₦800,001 - ₦3,000,000</div>
+                    <div class="band-desc">Next ₦2.2 million</div>
+                </div>
+
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 3</span>
+                        <span class="band-rate">18%</span>
+                    </div>
+                    <div class="band-range">₦3,000,001 - ₦10,000,000</div>
+                    <div class="band-desc">Next ₦7 million</div>
+                </div>
+
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 4</span>
+                        <span class="band-rate">21%</span>
+                    </div>
+                    <div class="band-range">₦10,000,001 - ₦25,000,000</div>
+                    <div class="band-desc">Next ₦15 million</div>
+                </div>
+
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 5</span>
+                        <span class="band-rate">23%</span>
+                    </div>
+                    <div class="band-range">₦25,000,001 - ₦50,000,000</div>
+                    <div class="band-desc">Next ₦25 million</div>
+                </div>
+
+                <div class="band-card">
+                    <div class="band-header">
+                        <span class="band-number">Band 6</span>
+                        <span class="band-rate">25%</span>
+                    </div>
+                    <div class="band-range">Above ₦50,000,000</div>
+                    <div class="band-desc">Maximum rate</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">
+            Based on the Nigeria Tax Act 2025 • Effective January 1, 2026 •
+            <a href="https://fiscalreforms.ng" class="footer-link" target="_blank">Source</a>
+        </p>
+    </footer>
+
+    <script>
+        // Tax Bands - NTA 2025
+        const NTA_TAX_BANDS = [
+            { min: 0, max: 800000, rate: 0 },
+            { min: 800000, max: 3000000, rate: 0.15 },
+            { min: 3000000, max: 10000000, rate: 0.18 },
+            { min: 10000000, max: 25000000, rate: 0.21 },
+            { min: 25000000, max: 50000000, rate: 0.23 },
+            { min: 50000000, max: Infinity, rate: 0.25 }
+        ];
+
+        let incomeType = 'monthly';
+
+        // Format currency
+        function formatCurrency(amount) {
+            return '₦' + new Intl.NumberFormat('en-NG').format(Math.round(amount));
+        }
+
+        // Calculate progressive tax
+        function calculateTax(chargeableIncome) {
+            let totalTax = 0;
+            let remainingIncome = chargeableIncome;
+
+            for (const band of NTA_TAX_BANDS) {
+                if (remainingIncome <= 0) break;
+                const bandWidth = band.max - band.min;
+                const taxableInBand = Math.min(remainingIncome, bandWidth);
+                totalTax += taxableInBand * band.rate;
+                remainingIncome -= taxableInBand;
+            }
+
+            return totalTax;
+        }
+
+        function calculate() {
+            const grossInput = parseFloat(document.getElementById('grossIncome').value) || 0;
+            if (grossInput <= 0) return;
+
+            const grossAnnual = incomeType === 'monthly' ? grossInput * 12 : grossInput;
+
+            // Calculate deductions
+            const includePension = document.getElementById('includePension').checked;
+            const includeNHF = document.getElementById('includeNHF').checked;
+
+            let totalDeductions = 0;
+
+            if (includePension) {
+                totalDeductions += grossAnnual * 0.08;
+            }
+
+            if (includeNHF) {
+                const basicSalary = grossAnnual * 0.40;
+                totalDeductions += basicSalary * 0.025;
+            }
+
+            const chargeableIncome = Math.max(0, grossAnnual - totalDeductions);
+            const tax = calculateTax(chargeableIncome);
+            const netAnnual = grossAnnual - totalDeductions - tax;
+            const effectiveRate = grossAnnual > 0 ? (tax / grossAnnual * 100) : 0;
+
+            // Update display
+            const divisor = incomeType === 'monthly' ? 12 : 1;
+
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resultsDisplay').style.display = 'block';
+
+            document.getElementById('netIncome').textContent = formatCurrency(netAnnual / divisor);
+            document.getElementById('displayGross').textContent = formatCurrency(grossInput);
+            document.getElementById('displayDeductions').textContent = formatCurrency(totalDeductions / divisor);
+            document.getElementById('displayChargeable').textContent = formatCurrency(chargeableIncome / divisor);
+            document.getElementById('displayTax').textContent = formatCurrency(tax / divisor);
+            document.getElementById('effectiveRate').textContent = effectiveRate.toFixed(2) + '%';
+        }
+
+        // Toggle buttons
+        document.getElementById('monthlyBtn').addEventListener('click', function() {
+            incomeType = 'monthly';
+            this.classList.add('active');
+            document.getElementById('annualBtn').classList.remove('active');
+            document.getElementById('periodLabel').textContent = 'Monthly';
+            document.getElementById('resultPeriodLabel').textContent = 'Monthly';
+            calculate();
+        });
+
+        document.getElementById('annualBtn').addEventListener('click', function() {
+            incomeType = 'annual';
+            this.classList.add('active');
+            document.getElementById('monthlyBtn').classList.remove('active');
+            document.getElementById('periodLabel').textContent = 'Annual';
+            document.getElementById('resultPeriodLabel').textContent = 'Annual';
+            calculate();
+        });
+
+        // Real-time calculation
+        document.getElementById('grossIncome').addEventListener('input', calculate);
+        document.getElementById('includePension').addEventListener('change', calculate);
+        document.getElementById('includeNHF').addEventListener('change', calculate);
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('mobileMenuClose').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    </script>
+</body>
+</html>

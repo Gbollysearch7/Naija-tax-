@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NaijaTax | Learn About Nigerian Taxes & Deductions</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "monolith-bg": "#050505",
+                        "monolith-fg": "#FFFFFF",
+                        "monolith-border": "#262626",
+                        "accent-lime": "#00FF6A",
+                        "accent-green": "#00C853",
+                        "accent-cyan": "#00D9FF",
+                        "accent-purple": "#A855F7",
+                        "accent-orange": "#FF6B35",
+                    },
+                    fontFamily: {
+                        "sans": ["Space Grotesk", "sans-serif"],
+                        "mono": ["Space Mono", "monospace"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+        }
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(to right, #1a1a1a 1px, transparent 1px),
+                linear-gradient(to bottom, #1a1a1a 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00FF6A;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 2000px;
+        }
+        .topic-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 106, 0.3);
+        }
+        .nav-pill:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .nav-pill.active {
+            background: rgba(0, 255, 106, 0.1);
+            color: #00FF6A;
+        }
+    </style>
+</head>
+<body class="bg-monolith-bg bg-grid-pattern font-sans text-monolith-fg antialiased selection:bg-accent-lime selection:text-black min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#050505]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group">
+                <div class="w-2.5 h-2.5 bg-accent-lime shadow-[0_0_10px_#00FF6A] group-hover:scale-110 transition-transform"></div>
+                <span class="font-mono font-bold text-sm sm:text-base tracking-tight">NAIJA_TAX</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-pill px-4 py-2 rounded font-mono text-xs uppercase tracking-wider text-white/60">
+                    Calculator
+                </a>
+                <a href="professional.html" class="nav-pill px-4 py-2 rounded font-mono text-xs uppercase tracking-wider text-white/60">
+                    Professional
+                </a>
+                <a href="#" class="nav-pill active px-4 py-2 rounded font-mono text-xs uppercase tracking-wider">
+                    Learn
+                </a>
+                <a href="dashboard.html" class="nav-pill px-4 py-2 rounded font-mono text-xs uppercase tracking-wider text-white/60">
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded">
+                    <span class="w-1.5 h-1.5 bg-accent-lime rounded-full animate-pulse"></span>
+                    <span class="font-mono text-[10px] text-accent-lime uppercase">NTA 2025</span>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button type="button" id="mobileMenuBtn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 border border-white/10">
+                    <span class="material-symbols-outlined text-xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-[#050505]/98 backdrop-blur-xl hidden md:hidden">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center justify-between h-16 px-4 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 bg-accent-lime shadow-[0_0_10px_#00FF6A]"></div>
+                    <span class="font-mono font-bold text-sm tracking-tight">NAIJA_TAX</span>
+                </div>
+                <button type="button" id="mobileMenuClose" class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 border border-white/10">
+                    <span class="material-symbols-outlined text-xl">close</span>
+                </button>
+            </div>
+            <nav class="flex-1 flex flex-col items-center justify-center gap-6 p-8">
+                <a href="index.html" class="mobile-nav-link font-mono text-xl uppercase tracking-widest text-white/80 hover:text-accent-lime transition-colors py-3">Calculator</a>
+                <a href="professional.html" class="mobile-nav-link font-mono text-xl uppercase tracking-widest text-white/80 hover:text-accent-lime transition-colors py-3">Professional</a>
+                <a href="#" class="mobile-nav-link font-mono text-xl uppercase tracking-widest text-accent-lime py-3">Learn</a>
+                <a href="dashboard.html" class="mobile-nav-link font-mono text-xl uppercase tracking-widest text-white/80 hover:text-accent-lime transition-colors py-3">Dashboard</a>
+            </nav>
+            <div class="p-8 border-t border-white/10 text-center">
+                <div class="inline-flex items-center gap-2 bg-white/5 px-4 py-2 border border-white/10 rounded">
+                    <span class="w-1.5 h-1.5 bg-accent-lime rounded-full animate-pulse"></span>
+                    <span class="font-mono text-[10px] text-accent-lime uppercase">NTA 2025</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section class="relative py-20 lg:py-28 border-b border-white/5 overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-20 left-1/4 w-96 h-96 bg-accent-purple/5 rounded-full blur-[100px]"></div>
+                <div class="absolute bottom-0 right-1/4 w-72 h-72 bg-accent-lime/5 rounded-full blur-[80px]"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full mb-8">
+                    <span class="material-symbols-outlined text-lg text-accent-lime">school</span>
+                    <span class="font-mono text-xs text-white/70">Tax Education Center</span>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
+                    Understanding<br/>
+                    <span class="text-accent-lime">Nigerian Taxes</span>
+                </h1>
+
+                <p class="font-mono text-sm text-white/50 max-w-xl mx-auto leading-relaxed">
+                    Learn about the Nigeria Tax Act 2025, tax deductions, exemptions, and how to legally reduce your tax liability.
+                </p>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap justify-center gap-3 mt-10">
+                    <a href="#overview" class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg font-mono text-xs hover:border-accent-lime/50 transition-colors">NTA 2025 Overview</a>
+                    <a href="#deductions" class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg font-mono text-xs hover:border-accent-lime/50 transition-colors">Tax Deductions</a>
+                    <a href="#exemptions" class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg font-mono text-xs hover:border-accent-lime/50 transition-colors">Tax Exemptions</a>
+                    <a href="#faq" class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg font-mono text-xs hover:border-accent-lime/50 transition-colors">FAQ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NTA 2025 Overview -->
+        <section id="overview" class="py-16 border-b border-white/5">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12 rounded-xl bg-accent-lime/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-accent-lime">gavel</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-accent-lime uppercase tracking-widest">Chapter 1</span>
+                        <h2 class="text-2xl font-bold">Nigeria Tax Act 2025 Overview</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Key Facts -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-accent-lime">info</span>
+                            Key Facts
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-accent-lime/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="material-symbols-outlined text-sm text-accent-lime">check</span>
+                                </span>
+                                <div>
+                                    <span class="font-medium">Signed into Law</span>
+                                    <p class="font-mono text-xs text-white/50 mt-1">June 26, 2025 by President Bola Ahmed Tinubu</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-accent-lime/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="material-symbols-outlined text-sm text-accent-lime">check</span>
+                                </span>
+                                <div>
+                                    <span class="font-medium">Effective Date</span>
+                                    <p class="font-mono text-xs text-white/50 mt-1">January 1, 2026</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-accent-lime/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="material-symbols-outlined text-sm text-accent-lime">check</span>
+                                </span>
+                                <div>
+                                    <span class="font-medium">Replaces</span>
+                                    <p class="font-mono text-xs text-white/50 mt-1">Personal Income Tax Act (PITA), Companies Income Tax Act, and several others</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-accent-lime/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="material-symbols-outlined text-sm text-accent-lime">check</span>
+                                </span>
+                                <div>
+                                    <span class="font-medium">Tax-Free Threshold</span>
+                                    <p class="font-mono text-xs text-white/50 mt-1">First ₦800,000 of chargeable income is tax-free</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tax Bands -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-accent-lime">leaderboard</span>
+                            Progressive Tax Bands
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">₦0 - ₦800,000</span>
+                                <span class="font-bold text-accent-lime">0%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">₦800,001 - ₦3,000,000</span>
+                                <span class="font-bold text-accent-lime">15%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">₦3,000,001 - ₦10,000,000</span>
+                                <span class="font-bold text-yellow-500">18%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">₦10,000,001 - ₦25,000,000</span>
+                                <span class="font-bold text-orange-500">21%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">₦25,000,001 - ₦50,000,000</span>
+                                <span class="font-bold text-orange-600">23%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="font-mono text-sm">Above ₦50,000,000</span>
+                                <span class="font-bold text-red-500">25%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Major Changes Alert -->
+                <div class="mt-8 p-6 bg-gradient-to-r from-accent-lime/10 to-accent-cyan/10 border border-accent-lime/20 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-accent-lime">new_releases</span>
+                        Major Changes from Old Law (PITA)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-3xl font-bold text-accent-lime mb-2">₦800K</div>
+                            <p class="font-mono text-xs text-white/60">New tax-free threshold (was ₦0 under PITA)</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-accent-lime mb-2">₦500K</div>
+                            <p class="font-mono text-xs text-white/60">Max rent relief (20% of annual rent)</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-accent-lime mb-2">25%</div>
+                            <p class="font-mono text-xs text-white/60">Top tax rate (was 24% under PITA)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tax Deductions Section -->
+        <section id="deductions" class="py-16 border-b border-white/5">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12 rounded-xl bg-accent-orange/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-accent-orange">savings</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-accent-orange uppercase tracking-widest">Chapter 2</span>
+                        <h2 class="text-2xl font-bold">Tax Deductions You Can Claim</h2>
+                    </div>
+                </div>
+
+                <p class="font-mono text-sm text-white/60 mb-8 max-w-2xl">
+                    These are amounts you can subtract from your gross income before calculating your tax. The more deductions you claim, the lower your taxable income.
+                </p>
+
+                <!-- Deduction Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Pension Contribution -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-lime/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-accent-lime">account_balance</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Pension Contribution</h3>
+                                    <span class="px-2 py-1 bg-accent-lime/20 text-accent-lime text-xs font-mono rounded">8% of Gross</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Mandatory contribution to your Retirement Savings Account (RSA) under the Pension Reform Act.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-lime">check_circle</span>
+                                        <span class="text-white/70">Employee contributes 8% of gross monthly salary</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-lime">check_circle</span>
+                                        <span class="text-white/70">Employer contributes additional 10%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-lime">check_circle</span>
+                                        <span class="text-white/70">Both contributions are tax-deductible</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                    <span class="font-mono text-[10px] text-white/40 uppercase">Example</span>
+                                    <p class="font-mono text-sm text-white/70 mt-1">
+                                        Gross: ₦500,000/month → Pension: ₦40,000/month → ₦480,000/year deducted
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NHF -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-cyan/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-accent-cyan">home</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">National Housing Fund (NHF)</h3>
+                                    <span class="px-2 py-1 bg-accent-cyan/20 text-accent-cyan text-xs font-mono rounded">2.5% of Basic</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Contribution to the National Housing Fund for affordable housing loans.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-cyan">check_circle</span>
+                                        <span class="text-white/70">2.5% of your basic salary (not gross)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-cyan">check_circle</span>
+                                        <span class="text-white/70">Qualifies you for housing loans at 6% interest</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-cyan">check_circle</span>
+                                        <span class="text-white/70">Mandatory for employees earning ≥ minimum wage</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                    <span class="font-mono text-[10px] text-white/40 uppercase">Example</span>
+                                    <p class="font-mono text-sm text-white/70 mt-1">
+                                        Basic: ₦200,000/month → NHF: ₦5,000/month → ₦60,000/year deducted
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rent Relief -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-orange/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-accent-orange">apartment</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Rent Relief</h3>
+                                    <span class="px-2 py-1 bg-accent-orange/20 text-accent-orange text-xs font-mono rounded">NEW in NTA</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    20% of your annual rent paid can be deducted, up to a maximum of ₦500,000.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-orange">check_circle</span>
+                                        <span class="text-white/70">Must have proof of rent payment (receipts)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-orange">check_circle</span>
+                                        <span class="text-white/70">20% of annual rent is deductible</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-orange">check_circle</span>
+                                        <span class="text-white/70">Maximum deduction capped at ₦500,000</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                    <span class="font-mono text-[10px] text-white/40 uppercase">Example</span>
+                                    <p class="font-mono text-sm text-white/70 mt-1">
+                                        Rent: ₦1,500,000/year → Relief: ₦300,000 (20%) deducted from taxable income
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Life Insurance -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-accent-purple">shield_with_heart</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Life Insurance Premium</h3>
+                                    <span class="px-2 py-1 bg-accent-purple/20 text-accent-purple text-xs font-mono rounded">100% Deductible</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Annual premiums paid on life insurance policies are fully deductible.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-purple">check_circle</span>
+                                        <span class="text-white/70">Must be on your own life or spouse's</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-purple">check_circle</span>
+                                        <span class="text-white/70">Policy with a Nigerian insurance company</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-accent-purple">check_circle</span>
+                                        <span class="text-white/70">Premium receipts required as proof</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NHIS -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-red-400">local_hospital</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Health Insurance (NHIS)</h3>
+                                    <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs font-mono rounded">Deductible</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Contributions to the National Health Insurance Scheme are tax-deductible.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-red-400">check_circle</span>
+                                        <span class="text-white/70">Both employee and employer contributions</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-red-400">check_circle</span>
+                                        <span class="text-white/70">Must be registered with an HMO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gratuity -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-yellow-400">redeem</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Gratuity Contribution</h3>
+                                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs font-mono rounded">Deductible</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Contributions to approved gratuity schemes are deductible from taxable income.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-yellow-400">check_circle</span>
+                                        <span class="text-white/70">Must be an approved gratuity scheme</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-yellow-400">warning</span>
+                                        <span class="text-white/70">Note: Gratuity received is now taxable under NTA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Dues -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-blue-400">card_membership</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Professional Body Dues</h3>
+                                    <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs font-mono rounded">100% Deductible</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Membership fees paid to registered professional bodies.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-blue-400">check_circle</span>
+                                        <span class="text-white/70">ICAN, NBA, NMA, COREN, etc.</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-blue-400">check_circle</span>
+                                        <span class="text-white/70">Annual subscription/membership fees</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-blue-400">check_circle</span>
+                                        <span class="text-white/70">Must be relevant to your profession</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charitable Donations -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 topic-card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-xl text-pink-400">volunteer_activism</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-bold text-lg">Charitable Donations</h3>
+                                    <span class="px-2 py-1 bg-pink-500/20 text-pink-400 text-xs font-mono rounded">Max 10% of Profit</span>
+                                </div>
+                                <p class="font-mono text-xs text-white/50 mb-4">
+                                    Donations to approved charitable organizations are deductible.
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-pink-400">check_circle</span>
+                                        <span class="text-white/70">Must be to government-approved charities</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-pink-400">check_circle</span>
+                                        <span class="text-white/70">In-kind donations valued at lower of market/cost</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm text-pink-400">check_circle</span>
+                                        <span class="text-white/70">Proper documentation required</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tax Exemptions Section -->
+        <section id="exemptions" class="py-16 border-b border-white/5">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12 rounded-xl bg-accent-cyan/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-accent-cyan">verified</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-accent-cyan uppercase tracking-widest">Chapter 3</span>
+                        <h2 class="text-2xl font-bold">Income That is Tax-Exempt</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">agriculture</span>
+                        <h4 class="font-medium mb-1">Agricultural Income</h4>
+                        <p class="font-mono text-xs text-white/50">First 5 years of agricultural business income</p>
+                    </div>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">account_balance</span>
+                        <h4 class="font-medium mb-1">Government Bonds</h4>
+                        <p class="font-mono text-xs text-white/50">Interest from federal/state government bonds</p>
+                    </div>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">school</span>
+                        <h4 class="font-medium mb-1">Educational Institutions</h4>
+                        <p class="font-mono text-xs text-white/50">Income of public educational institutions</p>
+                    </div>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">rocket_launch</span>
+                        <h4 class="font-medium mb-1">Angel Investor Gains</h4>
+                        <p class="font-mono text-xs text-white/50">Gains from startup investments held 24+ months</p>
+                    </div>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">home</span>
+                        <h4 class="font-medium mb-1">Private Residence Sale</h4>
+                        <p class="font-mono text-xs text-white/50">Capital gains from selling your private home</p>
+                    </div>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <span class="material-symbols-outlined text-accent-lime mb-2">work_off</span>
+                        <h4 class="font-medium mb-1">Severance Pay</h4>
+                        <p class="font-mono text-xs text-white/50">Up to ₦50 million loss-of-employment compensation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Should Use This -->
+        <section class="py-16 border-b border-white/5">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-accent-purple">groups</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-accent-purple uppercase tracking-widest">Chapter 4</span>
+                        <h2 class="text-2xl font-bold">Who Should Use This Calculator?</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-lime/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-accent-lime">badge</span>
+                        </div>
+                        <h3 class="font-bold mb-2">Employees</h3>
+                        <p class="font-mono text-xs text-white/50">Salaried workers who pay PAYE tax through their employers</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-orange/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-accent-orange">storefront</span>
+                        </div>
+                        <h3 class="font-bold mb-2">Business Owners</h3>
+                        <p class="font-mono text-xs text-white/50">Sole proprietors and self-employed professionals</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-cyan/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-accent-cyan">work</span>
+                        </div>
+                        <h3 class="font-bold mb-2">Freelancers</h3>
+                        <p class="font-mono text-xs text-white/50">Independent contractors and gig economy workers</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-purple/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-accent-purple">account_balance</span>
+                        </div>
+                        <h3 class="font-bold mb-2">HR & Payroll</h3>
+                        <p class="font-mono text-xs text-white/50">HR managers calculating employee PAYE deductions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-white">help</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Chapter 5</span>
+                        <h2 class="text-2xl font-bold">Frequently Asked Questions</h2>
+                    </div>
+                </div>
+
+                <div class="space-y-4" id="faqAccordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">What is the difference between PITA and NTA 2025?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    The Personal Income Tax Act (PITA) was the old tax law with no tax-free threshold and a top rate of 24%. The Nigeria Tax Act (NTA) 2025 introduces a ₦800,000 tax-free threshold, new rent relief deductions, and increases the top rate to 25%. The NTA also consolidates multiple tax laws into one unified framework.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">How is my tax calculated?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    1. Start with your Gross Annual Income<br/>
+                                    2. Subtract all allowable deductions (pension, NHF, rent relief, etc.)<br/>
+                                    3. The result is your Chargeable Income<br/>
+                                    4. Apply the progressive tax bands to your chargeable income<br/>
+                                    5. The first ₦800,000 is tax-free, then increasing rates apply
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">Can I claim deductions without documentation?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    No. Under NTA 2025, all deductions must be claimed in writing with proper documentation. Keep receipts for rent payments, insurance premiums, professional dues, and charitable donations. For pension and NHF, your employer should provide statements.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">Is gratuity still tax-free?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    No. Under NTA 2025, gratuity received is now taxable. However, contributions to approved gratuity schemes are still deductible. Loss-of-employment compensation is exempt up to ₦50 million.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 5 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">I earn below ₦800,000/year. Do I pay tax?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    If your chargeable income (after deductions) is ₦800,000 or below, you pay 0% income tax. This is a major benefit for minimum wage earners under the new NTA 2025.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 6 -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <button class="w-full p-5 text-left flex items-center justify-between faq-toggle">
+                            <span class="font-medium">What documents should I keep for tax purposes?</span>
+                            <span class="material-symbols-outlined transition-transform">expand_more</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5">
+                                <p class="font-mono text-sm text-white/60 leading-relaxed">
+                                    • Payslips showing PAYE deductions<br/>
+                                    • Pension contribution statements (RSA)<br/>
+                                    • NHF contribution statements<br/>
+                                    • Rent payment receipts<br/>
+                                    • Life insurance premium receipts<br/>
+                                    • Professional body membership receipts<br/>
+                                    • Charitable donation receipts<br/>
+                                    • Bank statements showing income
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 border-t border-white/5">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">Ready to Calculate Your Tax?</h2>
+                <p class="font-mono text-sm text-white/50 mb-8">Use our calculator to see exactly how much tax you owe under NTA 2025</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="index.html#calculator" class="px-8 py-4 bg-accent-lime text-black font-mono font-bold text-sm uppercase rounded-xl hover:bg-white transition-colors">
+                        Basic Calculator
+                    </a>
+                    <a href="professional.html" class="px-8 py-4 bg-white/10 border border-white/20 font-mono font-bold text-sm uppercase rounded-xl hover:bg-white/20 transition-colors">
+                        Pro Calculator
+                    </a>
+                    <a href="dashboard.html" class="px-8 py-4 bg-white/5 border border-white/10 font-mono font-bold text-sm uppercase rounded-xl hover:border-accent-lime/50 transition-colors">
+                        Dashboard
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 bg-accent-lime"></div>
+                <span class="font-mono font-bold text-sm">NAIJA_TAX</span>
+            </div>
+            <div class="font-mono text-xs text-white/30 text-center">
+                Based on Nigeria Tax Act 2025 • Effective January 1, 2026 • For informational purposes only
+            </div>
+            <div class="font-mono text-xs text-white/20">
+                © 2026 NAIJA TAX
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.material-symbols-outlined');
+
+                // Close all other items
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    if (item !== content) {
+                        item.classList.remove('open');
+                        item.previousElementSibling.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                // Toggle current item
+                content.classList.toggle('open');
+                icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+
+        // Close mobile menu on navigation link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+    </script>
+</body>
+</html>

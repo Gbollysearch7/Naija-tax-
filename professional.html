@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Pro Calculator | NaijaTax</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text: #1a1a1a;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 100px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+        }
+
+        .form-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .form-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .input-with-prefix {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .input-with-prefix .form-input {
+            padding-left: 40px;
+        }
+
+        .toggle-group {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: var(--bg);
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .deductions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .deduction-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+
+        .deduction-item:hover {
+            border-color: var(--accent);
+        }
+
+        .deduction-item.active {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .deduction-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .deduction-info {
+            flex: 1;
+        }
+
+        .deduction-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .deduction-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+        }
+
+        .results-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 32px;
+        }
+
+        .result-main {
+            text-align: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .result-item {
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .result-item-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .result-item-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .result-item-value.negative {
+            color: var(--red);
+        }
+
+        .result-item-value.positive {
+            color: var(--accent);
+        }
+
+        .savings-banner {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--accent-light);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .savings-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .savings-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu-close {
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .mobile-menu-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu-nav a {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .mobile-menu-nav a.active {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .deductions-grid { grid-template-columns: 1fr; }
+            .result-grid { grid-template-columns: 1fr; }
+            .result-value { font-size: 2rem; }
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">Calculator</a>
+                <a href="professional.html" class="active">Pro</a>
+                <a href="insights.html">Insights</a>
+                <a href="compare.html">Compare</a>
+            </nav>
+            <div class="badge">NTA 2025</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html">Calculator</a>
+            <a href="professional.html" class="active">Pro</a>
+            <a href="insights.html">Insights</a>
+            <a href="compare.html">Compare</a>
+        </nav>
+    </div>
+
+    <main class="main">
+        <div class="page-header">
+            <h1>Pro Tax Calculator</h1>
+            <p>Detailed calculations with all deductions and allowances</p>
+        </div>
+
+        <div class="form-section">
+            <h2 class="form-section-title">Income Details</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Income Period</label>
+                    <div class="toggle-group">
+                        <button type="button" class="toggle-btn active" id="monthlyBtn">Monthly</button>
+                        <button type="button" class="toggle-btn" id="annualBtn">Annual</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Gross Income</label>
+                    <div class="input-with-prefix">
+                        <span class="input-prefix">₦</span>
+                        <input type="number" id="grossIncome" class="form-input" placeholder="0" />
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Profession (Optional)</label>
+                    <select id="profession" class="form-select">
+                        <option value="">Select profession...</option>
+                        <option value="tech">Technology / IT</option>
+                        <option value="banking">Banking / Finance</option>
+                        <option value="oil">Oil & Gas</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="government">Government / Civil Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 class="form-section-title">Deductions & Allowances</h2>
+            <div class="deductions-grid">
+                <label class="deduction-item active">
+                    <input type="checkbox" id="pension" checked />
+                    <div class="deduction-info">
+                        <div class="deduction-name">Pension</div>
+                        <div class="deduction-desc">8% of gross income</div>
+                    </div>
+                </label>
+                <label class="deduction-item">
+                    <input type="checkbox" id="nhf" />
+                    <div class="deduction-info">
+                        <div class="deduction-name">NHF</div>
+                        <div class="deduction-desc">2.5% of basic salary</div>
+                    </div>
+                </label>
+                <label class="deduction-item">
+                    <input type="checkbox" id="lifeInsurance" />
+                    <div class="deduction-info">
+                        <div class="deduction-name">Life Insurance</div>
+                        <div class="deduction-desc">Enter amount below</div>
+                    </div>
+                </label>
+                <label class="deduction-item">
+                    <input type="checkbox" id="rentRelief" />
+                    <div class="deduction-info">
+                        <div class="deduction-name">Rent Relief</div>
+                        <div class="deduction-desc">20% of rent (max ₦500K)</div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="form-grid" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label class="form-label">Annual Rent Paid</label>
+                    <div class="input-with-prefix">
+                        <span class="input-prefix">₦</span>
+                        <input type="number" id="rentAmount" class="form-input" placeholder="0" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Life Insurance Premium</label>
+                    <div class="input-with-prefix">
+                        <span class="input-prefix">₦</span>
+                        <input type="number" id="insuranceAmount" class="form-input" placeholder="0" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="calculate()">
+            Calculate Tax
+        </button>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="result-main">
+                <div class="result-label">Net <span id="periodLabel">Monthly</span> Income</div>
+                <div class="result-value" id="netIncome">₦0</div>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="result-item-label">Gross Income</div>
+                    <div class="result-item-value" id="displayGross">₦0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">Total Deductions</div>
+                    <div class="result-item-value negative" id="displayDeductions">₦0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">Taxable Income</div>
+                    <div class="result-item-value" id="displayChargeable">₦0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">PAYE Tax</div>
+                    <div class="result-item-value negative" id="displayTax">₦0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">Effective Rate</div>
+                    <div class="result-item-value" id="effectiveRate">0%</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">Old Law Tax</div>
+                    <div class="result-item-value" id="oldTax">₦0</div>
+                </div>
+            </div>
+
+            <div class="savings-banner" id="savingsBanner">
+                <div class="savings-label">You save under NTA 2025</div>
+                <div class="savings-value" id="savings">₦0</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">
+            Based on the Nigeria Tax Act 2025 •
+            <a href="index.html" class="footer-link">Back to Calculator</a>
+        </p>
+    </footer>
+
+    <script>
+        const NTA_BANDS = [
+            { min: 0, max: 800000, rate: 0 },
+            { min: 800000, max: 3000000, rate: 0.15 },
+            { min: 3000000, max: 10000000, rate: 0.18 },
+            { min: 10000000, max: 25000000, rate: 0.21 },
+            { min: 25000000, max: 50000000, rate: 0.23 },
+            { min: 50000000, max: Infinity, rate: 0.25 }
+        ];
+
+        const PITA_BANDS = [
+            { min: 0, max: 300000, rate: 0.07 },
+            { min: 300000, max: 600000, rate: 0.11 },
+            { min: 600000, max: 1100000, rate: 0.15 },
+            { min: 1100000, max: 1600000, rate: 0.19 },
+            { min: 1600000, max: 3200000, rate: 0.21 },
+            { min: 3200000, max: Infinity, rate: 0.24 }
+        ];
+
+        let incomeType = 'monthly';
+
+        function formatCurrency(amount) {
+            return '₦' + new Intl.NumberFormat('en-NG').format(Math.round(amount));
+        }
+
+        function calculateProgressiveTax(income, bands) {
+            let tax = 0;
+            let remaining = income;
+            for (const band of bands) {
+                if (remaining <= 0) break;
+                const width = band.max - band.min;
+                const taxable = Math.min(remaining, width);
+                tax += taxable * band.rate;
+                remaining -= taxable;
+            }
+            return tax;
+        }
+
+        function calculate() {
+            const grossInput = parseFloat(document.getElementById('grossIncome').value) || 0;
+            if (grossInput <= 0) return;
+
+            const grossAnnual = incomeType === 'monthly' ? grossInput * 12 : grossInput;
+            const basicSalary = grossAnnual * 0.40;
+
+            let deductions = 0;
+
+            if (document.getElementById('pension').checked) {
+                deductions += grossAnnual * 0.08;
+            }
+            if (document.getElementById('nhf').checked) {
+                deductions += basicSalary * 0.025;
+            }
+            if (document.getElementById('rentRelief').checked) {
+                const rent = parseFloat(document.getElementById('rentAmount').value) || 0;
+                deductions += Math.min(rent * 0.20, 500000);
+            }
+            if (document.getElementById('lifeInsurance').checked) {
+                const insurance = parseFloat(document.getElementById('insuranceAmount').value) || 0;
+                deductions += insurance;
+            }
+
+            const chargeableIncome = Math.max(0, grossAnnual - deductions);
+            const newTax = calculateProgressiveTax(chargeableIncome, NTA_BANDS);
+            const oldTax = calculateProgressiveTax(chargeableIncome, PITA_BANDS);
+            const netAnnual = grossAnnual - deductions - newTax;
+            const effectiveRate = grossAnnual > 0 ? (newTax / grossAnnual * 100) : 0;
+            const savings = oldTax - newTax;
+
+            const divisor = incomeType === 'monthly' ? 12 : 1;
+
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('netIncome').textContent = formatCurrency(netAnnual / divisor);
+            document.getElementById('displayGross').textContent = formatCurrency(grossInput);
+            document.getElementById('displayDeductions').textContent = formatCurrency(deductions / divisor);
+            document.getElementById('displayChargeable').textContent = formatCurrency(chargeableIncome / divisor);
+            document.getElementById('displayTax').textContent = formatCurrency(newTax / divisor);
+            document.getElementById('effectiveRate').textContent = effectiveRate.toFixed(2) + '%';
+            document.getElementById('oldTax').textContent = formatCurrency(oldTax / divisor);
+            document.getElementById('savings').textContent = formatCurrency(Math.abs(savings) / divisor);
+
+            const savingsBanner = document.getElementById('savingsBanner');
+            const savingsLabel = savingsBanner.querySelector('.savings-label');
+            if (savings >= 0) {
+                savingsLabel.textContent = 'You save under NTA 2025';
+                savingsBanner.style.background = 'var(--accent-light)';
+                savingsBanner.querySelector('.savings-value').style.color = 'var(--accent)';
+            } else {
+                savingsLabel.textContent = 'Extra tax under NTA 2025';
+                savingsBanner.style.background = 'var(--red-light)';
+                savingsBanner.querySelector('.savings-value').style.color = 'var(--red)';
+            }
+        }
+
+        // Toggle buttons
+        document.getElementById('monthlyBtn').addEventListener('click', function() {
+            incomeType = 'monthly';
+            this.classList.add('active');
+            document.getElementById('annualBtn').classList.remove('active');
+            document.getElementById('periodLabel').textContent = 'Monthly';
+            calculate();
+        });
+
+        document.getElementById('annualBtn').addEventListener('click', function() {
+            incomeType = 'annual';
+            this.classList.add('active');
+            document.getElementById('monthlyBtn').classList.remove('active');
+            document.getElementById('periodLabel').textContent = 'Annual';
+            calculate();
+        });
+
+        // Deduction item toggle styling
+        document.querySelectorAll('.deduction-item input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                this.closest('.deduction-item').classList.toggle('active', this.checked);
+                calculate();
+            });
+        });
+
+        // Real-time calculation
+        document.getElementById('grossIncome').addEventListener('input', calculate);
+        document.getElementById('rentAmount').addEventListener('input', calculate);
+        document.getElementById('insuranceAmount').addEventListener('input', calculate);
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('mobileMenuClose').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    </script>
+</body>
+</html>

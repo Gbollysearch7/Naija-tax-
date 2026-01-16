@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Compare Tax Laws | NaijaTax</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text: #1a1a1a;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--accent);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 100px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+        }
+
+        .input-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            text-align: center;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .law-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .law-card.old {
+            border-top: 4px solid #9ca3af;
+        }
+
+        .law-card.new {
+            border-top: 4px solid var(--accent);
+        }
+
+        .law-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .law-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .tax-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .law-card.old .tax-amount {
+            color: #6b7280;
+        }
+
+        .law-card.new .tax-amount {
+            color: var(--accent);
+        }
+
+        .tax-rate {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .savings-card {
+            background: var(--accent-light);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .savings-card.extra-tax {
+            background: var(--red-light);
+        }
+
+        .savings-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .savings-card.extra-tax .savings-label {
+            color: var(--red);
+        }
+
+        .savings-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .savings-card.extra-tax .savings-amount {
+            color: var(--red);
+        }
+
+        .savings-percent {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: var(--bg);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .savings-card.extra-tax .savings-percent {
+            color: var(--red);
+        }
+
+        .savings-note {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 16px;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active { display: flex; }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu-close {
+            padding: 8px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .mobile-menu-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu-nav a {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .mobile-menu-nav a.active { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .tax-amount { font-size: 1.5rem; }
+            .savings-amount { font-size: 2rem; }
+            .quick-amounts { justify-content: center; }
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">Calculator</a>
+                <a href="professional.html">Pro</a>
+                <a href="insights.html">Insights</a>
+                <a href="compare.html" class="active">Compare</a>
+            </nav>
+            <div class="badge">NTA 2025</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                <span>NaijaTax</span>
+            </a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html">Calculator</a>
+            <a href="professional.html">Pro</a>
+            <a href="insights.html">Insights</a>
+            <a href="compare.html" class="active">Compare</a>
+        </nav>
+    </div>
+
+    <main class="main">
+        <div class="page-header">
+            <h1>Compare Tax Laws</h1>
+            <p>See how much you save (or pay extra) under the new NTA 2025</p>
+        </div>
+
+        <div class="input-section">
+            <label class="form-label">Enter Annual Gross Income</label>
+            <input type="number" id="annualIncome" class="form-input" placeholder="₦ 0" value="5000000" />
+            <div class="quick-amounts">
+                <button class="quick-btn" onclick="setAmount(1000000)">₦1M</button>
+                <button class="quick-btn" onclick="setAmount(2000000)">₦2M</button>
+                <button class="quick-btn" onclick="setAmount(5000000)">₦5M</button>
+                <button class="quick-btn" onclick="setAmount(10000000)">₦10M</button>
+                <button class="quick-btn" onclick="setAmount(20000000)">₦20M</button>
+                <button class="quick-btn" onclick="setAmount(50000000)">₦50M</button>
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="law-card old">
+                <div class="law-label">Old Law</div>
+                <div class="law-name">PITA</div>
+                <div class="tax-amount" id="oldTax">₦0</div>
+                <div class="tax-rate">Effective rate: <span id="oldRate">0%</span></div>
+            </div>
+            <div class="law-card new">
+                <div class="law-label">New Law</div>
+                <div class="law-name">NTA 2025</div>
+                <div class="tax-amount" id="newTax">₦0</div>
+                <div class="tax-rate">Effective rate: <span id="newRate">0%</span></div>
+            </div>
+        </div>
+
+        <div class="savings-card" id="savingsCard">
+            <div class="savings-label" id="savingsLabel">Annual Tax Savings</div>
+            <div class="savings-amount" id="savingsAmount">₦0</div>
+            <div class="savings-percent" id="savingsPercent">
+                <span>↓</span> <span id="savingsPercentValue">0%</span>
+            </div>
+            <div class="savings-note" id="savingsNote">saved every year under NTA 2025</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">
+            Based on the Nigeria Tax Act 2025 •
+            <a href="index.html" class="footer-link">Back to Calculator</a>
+        </p>
+    </footer>
+
+    <script>
+        const NTA_BANDS = [
+            { min: 0, max: 800000, rate: 0 },
+            { min: 800000, max: 3000000, rate: 0.15 },
+            { min: 3000000, max: 10000000, rate: 0.18 },
+            { min: 10000000, max: 25000000, rate: 0.21 },
+            { min: 25000000, max: 50000000, rate: 0.23 },
+            { min: 50000000, max: Infinity, rate: 0.25 }
+        ];
+
+        const PITA_BANDS = [
+            { min: 0, max: 300000, rate: 0.07 },
+            { min: 300000, max: 600000, rate: 0.11 },
+            { min: 600000, max: 1100000, rate: 0.15 },
+            { min: 1100000, max: 1600000, rate: 0.19 },
+            { min: 1600000, max: 3200000, rate: 0.21 },
+            { min: 3200000, max: Infinity, rate: 0.24 }
+        ];
+
+        function formatCurrency(amount) {
+            return '₦' + new Intl.NumberFormat('en-NG').format(Math.round(amount));
+        }
+
+        function calculateTax(income, bands) {
+            let tax = 0;
+            let remaining = income;
+            for (const band of bands) {
+                if (remaining <= 0) break;
+                const width = band.max - band.min;
+                const taxable = Math.min(remaining, width);
+                tax += taxable * band.rate;
+                remaining -= taxable;
+            }
+            return tax;
+        }
+
+        function setAmount(amount) {
+            document.getElementById('annualIncome').value = amount;
+            calculate();
+        }
+
+        function calculate() {
+            const gross = parseFloat(document.getElementById('annualIncome').value) || 0;
+
+            // Assume 8% pension deduction
+            const chargeableIncome = gross * 0.92;
+
+            const oldTax = calculateTax(chargeableIncome, PITA_BANDS);
+            const newTax = calculateTax(chargeableIncome, NTA_BANDS);
+            const savings = oldTax - newTax;
+            const oldRate = gross > 0 ? (oldTax / gross * 100) : 0;
+            const newRate = gross > 0 ? (newTax / gross * 100) : 0;
+            const savingsPercent = oldTax > 0 ? Math.abs(savings / oldTax * 100) : 0;
+
+            document.getElementById('oldTax').textContent = formatCurrency(oldTax);
+            document.getElementById('newTax').textContent = formatCurrency(newTax);
+            document.getElementById('oldRate').textContent = oldRate.toFixed(1) + '%';
+            document.getElementById('newRate').textContent = newRate.toFixed(1) + '%';
+            document.getElementById('savingsAmount').textContent = formatCurrency(Math.abs(savings));
+            document.getElementById('savingsPercentValue').textContent = savingsPercent.toFixed(1) + '%';
+
+            const savingsCard = document.getElementById('savingsCard');
+            const savingsLabel = document.getElementById('savingsLabel');
+            const savingsNote = document.getElementById('savingsNote');
+            const savingsPercentEl = document.getElementById('savingsPercent');
+
+            if (savings >= 0) {
+                savingsCard.classList.remove('extra-tax');
+                savingsLabel.textContent = 'Annual Tax Savings';
+                savingsNote.textContent = 'saved every year under NTA 2025';
+                savingsPercentEl.innerHTML = '<span>↓</span> <span id="savingsPercentValue">' + savingsPercent.toFixed(1) + '%</span>';
+            } else {
+                savingsCard.classList.add('extra-tax');
+                savingsLabel.textContent = 'Extra Annual Tax';
+                savingsNote.textContent = 'more tax per year under NTA 2025';
+                savingsPercentEl.innerHTML = '<span>↑</span> <span id="savingsPercentValue">' + savingsPercent.toFixed(1) + '%</span>';
+            }
+        }
+
+        // Initial calculation
+        calculate();
+
+        // Real-time calculation
+        document.getElementById('annualIncome').addEventListener('input', calculate);
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('mobileMenuClose').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    </script>
+</body>
+</html>
